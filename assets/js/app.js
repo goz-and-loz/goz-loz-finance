@@ -15,6 +15,10 @@ function $(s,r){return (r||document).querySelector(s);}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function bidi(t){
+  return String(t).replace(/(\(?\d[\d,]*(?:\.\d+)?\)?(?:\s*[×÷=+−\-]\s*\(?\d[\d,]*(?:\.\d+)?\)?)+)/g,'<span class="ltr" dir="ltr">$1</span>');
+}
+function txt(t){return bidi(esc(t));}
 function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show');},1600);}
 function doneCount(){return Object.keys(state.done).filter(function(k){return state.done[k];}).length;}
 function splitSentences(t){
@@ -81,11 +85,11 @@ function renderDay(n){
   var card=el('div','card');
   card.innerHTML='<span class="badge">'+esc(d.s)+'</span><h2 style="margin:8px 0 4px">'+d.d+'. '+esc(d.t)+'</h2>';
   var lesson=el('div','lesson');
-  splitSentences(d.l).forEach(function(sent){ lesson.appendChild(el('p',null,esc(sent))); });
+  splitSentences(d.l).forEach(function(sent){ lesson.appendChild(el('p',null,txt(sent))); });
   card.appendChild(lesson);
-  if(d.a) card.appendChild(el('div','angle','<span class="lbl">من زاوية تانية</span>'+esc(d.a)));
-  card.appendChild(el('div','exercise','<span class="lbl">تمرين اليوم (10 إلى 15 دقيقة)</span>'+esc(d.e)));
-  card.appendChild(el('div','question','<span class="lbl">سؤال التقييم</span>'+esc(d.q)));
+  if(d.a) card.appendChild(el('div','angle','<span class="lbl">من زاوية تانية</span>'+txt(d.a)));
+  card.appendChild(el('div','exercise','<span class="lbl">تمرين اليوم (10 إلى 15 دقيقة)</span>'+txt(d.e)));
+  card.appendChild(el('div','question','<span class="lbl">سؤال التقييم</span>'+txt(d.q)));
   var lbl=el('label','lbl','مساحة إجاباتك'); lbl.setAttribute('for','answerBox');
   var ta=document.createElement('textarea'); ta.id='answerBox'; ta.placeholder='اكتب إجابتك هنا في سطرين...'; ta.value=state.answers[d.d]||'';
   var note=el('div','savenote','');
@@ -125,13 +129,13 @@ function renderTerms(){
     if(!q) return true;
     return norm(t.en+' '+t.ar+' '+t.m+' '+t.x+' '+t.c).indexOf(q)>-1;
   });
-  $('#termCount').textContent=list.length+' مصطلح'+(q?(' فيه "'+termQ+'"'):'');
+  $('#termCount').textContent=(q?('نتايج البحث عن "'+termQ+'": '):(termCat==='الكل'?'كل المصطلحات: ':('مصطلحات '+termCat+': ')))+list.length;
   host.innerHTML='';
   if(!list.length){host.appendChild(el('div','empty','مفيش مصطلح بالبحث ده. جرب كلمة تانية زي: هامش، كاش، تقييم.'));return;}
   list.forEach(function(t){
     var c=el('div','term');
     c.innerHTML='<div class="th"><div><div class="en">'+esc(t.en)+'</div><div class="ar">'+esc(t.ar)+'</div></div><span class="cat '+esc(t.c)+'">'+esc(t.c)+'</span></div>'+
-      '<p class="m">'+esc(t.m)+'</p><div class="x"><b>مثال:</b> '+esc(t.x)+'</div>';
+      '<p class="m">'+txt(t.m)+'</p><div class="x"><b>مثال:</b> '+txt(t.x)+'</div>';
     host.appendChild(c);
   });
 }
@@ -145,11 +149,11 @@ function renderFrames(){
     var d=document.createElement('details'); d.className='frame'; if(i===0) d.open=true;
     var s=document.createElement('summary'); s.textContent=f.t;
     var body=el('div','body');
-    body.appendChild(el('p','small',esc(f.q)));
+    body.appendChild(el('p','small',txt(f.q)));
     var ol=document.createElement('ol');
-    f.s.forEach(function(st){ol.appendChild(el('li',null,esc(st)));});
+    f.s.forEach(function(st){ol.appendChild(el('li',null,txt(st)));});
     body.appendChild(ol);
-    body.appendChild(el('div','keybox','<b>اللي يحسم القرار:</b> '+esc(f.k)));
+    body.appendChild(el('div','keybox','<b>اللي يحسم القرار:</b> '+txt(f.k)));
     d.appendChild(s); d.appendChild(body); host.appendChild(d);
   });
 }
