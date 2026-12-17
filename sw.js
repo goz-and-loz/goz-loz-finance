@@ -1,5 +1,5 @@
 /* Service worker: تخزين محلي كامل بعد أول فتح */
-var CACHE='glz-fin30-v3';
+var CACHE='glz-fin30-v4';
 var ASSETS=[
   './','index.html','manifest.webmanifest',
   'assets/css/app.css',
