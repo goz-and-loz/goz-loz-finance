@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جوز ولوز | برنامج 30 يوم للمهارات المالية والإدارية</title>
+<meta name="description" content="برنامج 30 يوم لتطوير المهارات المالية والإدارية: درس وتمرين وسؤال تقييم كل يوم، قاموس مصطلحات للمستثمرين وأصحاب المشاريع، وأطر قرار بالأرقام.">
+<meta name="theme-color" content="#0f3d2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="30 يوم مالية">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="hrow">
+    <img class="logo" src="assets/icons/icon-192.png" alt="جوز ولوز">
+    <div class="brand">
+      <b>برنامج 30 يوم</b>
+      <span>مهارات مالية وإدارية · جوز ولوز</span>
+    </div>
+  </div>
+  <div class="pbar"><i id="pbar"></i></div>
+  <div class="pmeta"><span id="ptext">0 من 30 يوم</span><span id="ppct">0%</span></div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="أقسام التطبيق">
+  <button role="tab" data-view="program" aria-selected="true">البرنامج</button>
+  <button role="tab" data-view="terms">قاموس المصطلحات</button>
+  <button role="tab" data-view="frames">فكر صح</button>
+  <button role="tab" data-view="weekly">المتابعة الأسبوعية</button>
+  <button role="tab" data-view="progress">تقدمي</button>
+</nav>
+
+<div class="wrap">
+
+  <section class="view active" id="view-program">
+    <div class="hero">
+      <span class="badge gold">30 يوم · 4 أسابيع</span>
+      <h2>كل يوم درس قصير، تمرين 10 إلى 15 دقيقة على أرقام مشروعك، وسؤال تقييم واحد</h2>
+      <p>من غير مصطلحات معقدة. الأمثلة كلها بالجنيه المصري. الوقت المطلوب 25 دقيقة في اليوم.</p>
+      <div class="stats">
+        <div><b>30</b><span>يوم</span></div>
+        <div><b>4</b><span>أسابيع</span></div>
+        <div><b>25</b><span>دقيقة/يوم</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>إزاي تستخدم البرنامج</h3>
+      <p class="small">وقت ثابت كل يوم 25 دقيقة: اقرأ الدرس (5 إلى 7 دقايق)، نفّذ التمرين (10 إلى 15 دقيقة)، وجاوب سؤال التقييم في سطرين.</p>
+      <ul class="small" style="padding-inline-start:18px;margin:0">
+        <li>افتح أرقامك قبل ما تبدأ: أي شيت أو دفتر فيه المبيعات والتكاليف والمصاريف.</li>
+        <li>اكتب الإجابات في مكان واحد. اللي بتكتبه هنا بيتحفظ على جهازك وترجعله في يوم 30.</li>
+        <li>كل خميس املأ قالب المتابعة الأسبوعية في 15 دقيقة، وحدد إجراء واحد للأسبوع الجاي.</li>
+        <li>لو فاتك يوم، كمّل من اليوم اللي وقفت عنده مش من الأول. الاستمرارية أهم من الترتيب.</li>
+        <li>مفيش قفز: الأسبوع الأول أساس الفلوس، والتاني كاش ومخزون، والتالت إدارة وقت وشغل، والرابع أرقام ونمو.</li>
+      </ul>
+    </div>
+
+    <div id="weekblocks"></div>
+  </section>
+
+  <section class="view" id="view-day">
+    <div class="row between" style="margin:14px 0 4px">
+      <button class="btn ghost" id="backToList" style="padding:8px 14px;font-size:14px">→ رجوع للبرنامج</button>
+      <span class="badge" id="dayWeek"></span>
+    </div>
+    <div id="dayBody"></div>
+  </section>
+
+  <section class="view" id="view-terms">
+    <h2>قاموس المصطلحات</h2>
+    <p class="small">كل مصطلح بالعربي المصري: معناه في سطرين، ومثال بالأرقام بالجنيه. ابحث بالعربي أو بالإنجليزي.</p>
+    <div class="searchbar">
+      <span class="ico">⌕</span>
+      <input type="search" id="termSearch" placeholder="ابحث: هامش، EBITDA، مدرج، CAC ..." autocomplete="off" enterkeyhint="search">
+    </div>
+    <div class="chips" id="termChips">
+      <button data-cat="الكل" aria-pressed="true">الكل</button>
+      <button data-cat="مالي" aria-pressed="false">مالي</button>
+      <button data-cat="إداري" aria-pressed="false">إداري</button>
+      <button data-cat="استثماري" aria-pressed="false">استثماري</button>
+    </div>
+    <div class="small" id="termCount"></div>
+    <div id="termList"></div>
+  </section>
+
+  <section class="view" id="view-frames">
+    <h2>فكر صح: أطر قرار بسيطة</h2>
+    <p class="small">قرارات بتتكرر على كل صاحب مشروع. كل إطار فيه خطوات وأرقام تحسم القرار بدل الإحساس.</p>
+    <div id="frameList"></div>
+  </section>
+
+  <section class="view" id="view-weekly">
+    <h2>قالب المتابعة الأسبوعية</h2>
+    <p class="small">املأه كل خميس في 15 دقيقة. الفرق بين المستهدف والفعلي هو اللي بيقولك قرارك الأسبوع الجاي إيه. بيتحفظ على جهازك.</p>
+    <div class="tablewrap">
+      <table class="weekly" id="weeklyTable">
+        <thead><tr><th>البند / المؤشر</th><th>المستهدف</th><th>الفعلي</th><th>الفرق (+/−)</th><th>القرار للأسبوع الجاي</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <button class="btn gold block" id="saveWeekly">حفظ القالب</button>
+    <p class="savenote" id="weeklyNote"></p>
+    <div class="card tight small">البنود: إجمالي المبيعات (جنيه)، هامش مجمل الربح %، صافي الكاش الداخل (تحصيلات)، إجمالي المصاريف المدفوعة، رصيد الكاش الفعلي (خزنة + بنك)، عدد الأوردرات / العملاء الجدد، نسبة المرتجعات أو الشكاوى %، أهم 3 مهام إدارية تم إنجازها، أكبر عقبة واجهت الفريق.</div>
+  </section>
+
+  <section class="view" id="view-progress">
+    <h2>تقدمي</h2>
+    <div class="statgrid" id="progStats"></div>
+    <div class="card">
+      <h3>تقدم الأسابيع</h3>
+      <div id="weekProgress"></div>
+    </div>
+    <div class="card">
+      <h3>إجاباتي</h3>
+      <p class="small" id="answersCount"></p>
+      <p class="small">الإجابات محفوظة على جهازك بس (في المتصفح). مفيش أي حساب ولا إرسال لأي مكان.</p>
+    </div>
+    <div class="card">
+      <h3>إعادة البداية</h3>
+      <p class="small">ده هيمسح علامات الإتمام والإجابات والقالب الأسبوعي من الجهاز. مفيش رجوع بعد التأكيد.</p>
+      <button class="btn ghost" id="resetAll">مسح تقدمي</button>
+    </div>
+  </section>
+
+  <p class="foot">جوز ولوز · برنامج 30 يوم للمهارات المالية والإدارية<br>المحتوى مبني على ملف البرنامج الأصلي (ديسمبر 2026)</p>
+</div>
+
+<nav class="bottomnav" role="tablist" aria-label="تنقل">
+  <button data-view="program" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>البرنامج</button>
+  <button data-view="terms"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>المصطلحات</button>
+  <button data-view="frames"><svg viewBox="0 0 24 24"><path d="M12 3v18M4 8h16M4 16h16"/></svg>فكر صح</button>
+  <button data-view="weekly"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4z"/><path d="M8 3v4M16 3v4M4 11h16"/></svg>المتابعة</button>
+  <button data-view="progress"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>تقدمي</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/data-days.js"></script>
+<script src="assets/js/data-terms.js"></script>
+<script src="assets/js/data-frameworks.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
