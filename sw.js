@@ -1,5 +1,5 @@
 /* Service worker: تخزين محلي كامل بعد أول فتح */
-var CACHE='glz-fin30-v4';
+var CACHE='glz-fin30-v5';
 var ASSETS=[
   './','index.html','manifest.webmanifest',
   'assets/css/app.css',
@@ -17,14 +17,25 @@ self.addEventListener('activate',function(e){
 });
 self.addEventListener('fetch',function(e){
   if(e.request.method!=='GET') return;
-  e.respondWith(
-    caches.match(e.request,{ignoreSearch:true}).then(function(hit){
-      if(hit) return hit;
-      return fetch(e.request).then(function(res){
+  var req=e.request;
+  if(req.mode==='navigate'){
+    e.respondWith(
+      fetch(req).then(function(res){
         var copy=res.clone();
-        caches.open(CACHE).then(function(c){c.put(e.request,copy);}).catch(function(){});
+        caches.open(CACHE).then(function(c){c.put('index.html',copy);}).catch(function(){});
         return res;
-      }).catch(function(){return caches.match('index.html');});
+      }).catch(function(){return caches.match('index.html').then(function(h){return h||caches.match('./');});})
+    );
+    return;
+  }
+  e.respondWith(
+    caches.match(req,{ignoreSearch:true}).then(function(hit){
+      if(hit) return hit;
+      return fetch(req).then(function(res){
+        var copy=res.clone();
+        caches.open(CACHE).then(function(c){c.put(req,copy);}).catch(function(){});
+        return res;
+      });
     })
   );
 });
