@@ -1,8 +1,8 @@
 /* Service worker: تخزين محلي كامل بعد أول فتح */
-var CACHE='glz-fin30-v7';
+var CACHE='glz-fin30-v8';
 var ASSETS=[
   './','index.html','manifest.webmanifest',
-  'assets/css/app.css',
+  'assets/css/app-v2.css',
   'assets/js/data-days.js','assets/js/data-terms.js','assets/js/data-frameworks.js','assets/js/app.js',
   'assets/fonts/cairo-arabic.woff2','assets/fonts/cairo-latin.woff2',
   'assets/icons/icon-192.png','assets/icons/icon-512.png','assets/icons/apple-touch-icon.png','assets/icons/favicon-32.png'
