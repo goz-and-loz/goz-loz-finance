@@ -61,6 +61,7 @@ small,.small{font-size:13px;color:var(--muted)}
 .angle{background:#f4f9f5;border-right:4px solid var(--green2);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
 .exercise{background:#fdf6e3;border-right:4px solid var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
 .question{background:#eef4f0;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.ltr{direction:ltr;unicode-bidi:isolate}
 .lbl{display:block;font-size:12px;font-weight:700;color:var(--green2);margin-bottom:4px;letter-spacing:.2px}
 textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:15px;line-height:1.7;background:#fff;color:var(--ink);resize:vertical}
 textarea:focus,input[type=search]:focus{outline:2px solid var(--gold);outline-offset:1px}
@@ -113,6 +114,7 @@ table.weekly input:focus{outline:2px solid var(--gold)}
 .toast{position:fixed;bottom:74px;left:50%;transform:translateX(-50%) translateY(14px);background:var(--green);color:#fff;font-size:13.5px;padding:9px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:40}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .empty{text-align:center;color:var(--muted);font-size:14px;padding:24px 8px}
+@media(max-width:719px){nav.tabs{display:none}}
 @media(min-width:720px){
 body{font-size:16.5px}
 .week-grid{grid-template-columns:1fr 1fr}
